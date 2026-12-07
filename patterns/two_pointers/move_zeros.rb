@@ -11,15 +11,16 @@ class MoveZero
   def move
     
     space_idx = find_space(0)
+    non_zero_idx = space_idx
 
     while space_idx < @len
-      non_zero_idx = find_occupied(space_idx)
+      non_zero_idx = find_occupied(non_zero_idx+1)
       
       break if non_zero_idx == @len
 
       swap(space_idx, non_zero_idx)
 
-      space_idx = find_space(space_idx)
+      space_idx += 1
     end
   end
 
