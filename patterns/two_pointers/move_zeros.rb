@@ -9,21 +9,17 @@ class MoveZero
   end
 
   def move
-    available = first_space
     
-    return true unless available > 0
+    space_idx = find_space(0)
 
-    find_zero_idx = available-1
+    while space_idx < @len
+      non_zero_idx = find_occupied(space_idx)
+      
+      break if non_zero_idx == @len
 
-    while find_zero_idx > 0
+      swap(space_idx, non_zero_idx)
 
-      if @nums[find_zero_idx] == 0
-        tmp = @nums[find_zero_idx]
-        @nums[find_zero_idx] = @nums[available]
-        @nums[available] = tmp
-      end
-
-      find_zero_idx -= 1
+      space_idx = find_space(space_idx)
     end
   end
 
@@ -33,20 +29,25 @@ class MoveZero
 
   private
 
-  def first_space
-    idx = @len-1
-    while idx >= 0 && @nums[idx] == 0
-      idx -= 1
-    end
+  def find_space(idx)
+    idx += 1 while idx < @len && @nums[idx] != 0
     idx
+  end
+
+  def find_occupied(idx)
+    idx += 1 while idx < @len && @nums[idx] == 0
+    idx
+  end
+
+  def swap(a, b)
+    temp = @nums[a]
+    @nums[a] = @nums[b]
+    @nums[b] = temp
   end
 
 end
 
-zero = MoveZero.new([2,0,4,0,9])
+zero = MoveZero.new([0,2])
 zero.move
 zero.display
 
-1. Ban the GIDs for invite email
-2. Make content static for every
-3. Ban reminder emails for spam GIDS
