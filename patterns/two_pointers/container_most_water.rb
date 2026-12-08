@@ -1,3 +1,7 @@
+# Given an array heights where each element represents the height of a vertical line, pick two lines to act as the walls of a container. Return the maximum area (amount of water) the container can hold.
+
+# What is area? Width × height, where width is the distance between walls, and height is the shorter wall (water overflows at the shorter wall).
+
 class Water
 
   def initialize(arr)
