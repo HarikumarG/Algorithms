@@ -3,41 +3,32 @@
 class SubArray
 
   def max_sum(nums, k)
-    @nums = nums
-    @len = nums.length
-    @window = k
+    len = nums.length
+    result = -Float::INFINITY
+    curr_sum = 0
 
-    result = window_sum(0)
-    curr_sum = result
     left = 0
-    right = k-1
+    right = 0
 
-    puts result
+    while right < len
+      if right < k
+        curr_sum += nums[right]
+        right += 1
+        next
+      end
 
-    while right < @len-1
-      right += 1
-      curr_sum += @nums[right]
-      curr_sum -= @nums[left]
+      result = [result, curr_sum].max
+
+      curr_sum -= nums[left]
       left += 1
-      puts curr_sum
-      result = [curr_sum, result].max
+
+      curr_sum += nums[right]
+      right += 1
     end
+    result = [result, curr_sum].max
 
     return result
   end
-
-  private
-
-  def window_sum(start)
-    sum = 0
-    idx = 0
-    while idx < @window
-      sum += @nums[idx+start]
-      idx += 1
-    end
-    return sum
-  end
-
 end
 
 s = SubArray.new
