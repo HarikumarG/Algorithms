@@ -14,29 +14,15 @@
 class Card
 
     def max_points(cards, k)
-        result = -Float::INFINITY
         len = cards.length
 
-        i = k-1
-        left = k-1
-        right = len-1
-        sum = 0
-        size = 0
+        sum = cards[0...k].sum
+        result = sum
 
-        while left >= 0
-            while i >= 0
-                sum += cards[i]
-                i -= 1
-            end
+        (1..k).each do |i|
+            sum += cards[len-i] - cards[k-i]
             result = [result, sum].max
-
-            sum -= cards[left]
-            left -= 1
-
-            sum += cards[right]
-            right -= 1
         end
-        result = [result, sum].max
 
         return result
     end
