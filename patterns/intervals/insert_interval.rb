@@ -22,37 +22,28 @@ class Solution
 
         i = 0
         len = intervals.length
-        start = -1
-        while i < len
-            if intervals[i][1] < new_interval[0]
-                merged_intervals << intervals[i]
-                i += 1
-                next
-            end
 
-            start = intervals[i][0]
-            while i < len
-                ending = intervals[i][1]
-                if new_interval[1] < intervals[i][0]
-                    ending = new_interval[1]
-                    i -= 1
-                    break
-                end
-                break if new_interval[1] < ending
-                    
-                i += 1
-            end
-            merged_intervals << [start, ending]
+        while i < len && intervals[i][1] < new_interval[0]
+            merged_intervals << intervals[i]
             i += 1
         end
 
-        merged_intervals << new_interval if start == -1
+        while i < len && intervals[i][0] <= new_interval[1]
+            new_interval[0] = [intervals[i][0], new_interval[0]].min
+            new_interval[1] = [intervals[i][1], new_interval[1]].max
+            i += 1
+        end
+
+        merged_intervals << new_interval
+        (i...len).each do |j|
+            merged_intervals << intervals[j]
+        end
 
         return merged_intervals
     end
 end
 
 s = Solution.new
-# puts s.insert_interval([[1,3],[6,9]], [2,5]).inspect
+puts s.insert_interval([[1,3],[6,9]], [4,5]).inspect
 puts s.insert_interval([[1,2],[3,5],[6,7],[9,10]], [5,8]).inspect
 
