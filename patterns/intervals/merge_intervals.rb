@@ -42,5 +42,21 @@ class Solution
     end
 end
 
+# Optimised version
+
+# def merge_intervals(intervals)
+#     sorted_intervals = intervals.sort_by { |interval| interval[0] }
+#     merged = []
+        
+#     sorted_intervals.each do |interval|
+#         if merged.empty? || interval[0] > merged.last[1]
+#             merged << interval
+#         else
+#             merged.last[1] = [interval[1], merged.last[1]].max
+#         end
+#     end
+#     merged
+# end
+
 s = Solution.new
 puts s.mergeIntervals([[1,3],[2,6],[8,10],[15,18]]).inspect
